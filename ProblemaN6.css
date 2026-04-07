@@ -1,0 +1,267 @@
+/* ================================================================
+   styles.css — Calculadora PHP (layout dos columnas)
+   ================================================================ */
+
+/* ── Variables ─────────────────────────────────────────────────── */
+:root {
+    --bg:           #0a1614;
+    --surface:      #0d1c19;
+    --display-bg:   #071210;
+
+    --btn-num:      #1a2624;
+    --btn-num-h:    #243330;
+
+    --btn-op-green: #1b4035;
+    --btn-op-h:     #255248;
+
+    --btn-op-light: #174032;
+    --btn-op-lh:    #1e5242;
+
+    --btn-equals:   #3dd68c;
+    --btn-eq-h:     #55e8a2;
+
+    --text-num:     #d8ede8;
+    --text-op:      #6bdfb2;
+    --text-display: #e8f5f0;
+    --text-hist:    #4a7a6a;
+    --text-label:   #3a6055;
+
+    --input-bg:     #111f1c;
+    --input-border: #1e3530;
+    --input-focus:  #3dd68c;
+
+    --btn-size:     64px;
+    --font-mono:    'DM Mono', monospace;
+    --font-sans:    'DM Sans', sans-serif;
+
+    --shadow-btn:   0 4px 16px rgba(0,0,0,0.45);
+    --shadow-app:   0 24px 64px rgba(0,0,0,0.6);
+    --radius-app:   36px;
+    --radius-input: 16px;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: var(--font-sans);
+    background-image:
+        radial-gradient(ellipse at 25% 20%, rgba(61,214,140,0.05) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 85%, rgba(61,214,140,0.03) 0%, transparent 50%);
+}
+
+.app {
+    width: 420px;
+    background: var(--surface);
+    border-radius: var(--radius-app);
+    padding: 28px 24px 32px;
+    box-shadow: var(--shadow-app);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    border: 1px solid rgba(61,214,140,0.06);
+}
+
+/* ── Display ───────────────────────────────────────────────────── */
+.display {
+    background: var(--display-bg);
+    border-radius: 22px;
+    padding: 16px 20px 14px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.history-log {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 8px;
+}
+
+.history-item {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-hist);
+    text-align: right;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.display-result {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--text-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    word-break: break-all;
+}
+
+.display-result .placeholder { color: rgba(232,245,240,0.2); }
+.display-result .res         { color: var(--text-display); }
+.display-result .err         { color: #f08080; font-size: 15px; font-weight: 400; }
+
+/* ── Formulario ────────────────────────────────────────────────── */
+form { width: 100%; }
+
+.main-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* ── Columna izquierda: inputs ─────────────────────────────────── */
+.inputs-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-label);
+}
+
+.num-input {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-input);
+    padding: 13px 16px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--text-display);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Quita las flechas del input number */
+.num-input::-webkit-outer-spin-button,
+.num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.num-input::placeholder { color: rgba(232,245,240,0.18); }
+
+.num-input:focus {
+    border-color: rgba(61,214,140,0.4);
+    box-shadow: 0 0 0 3px rgba(61,214,140,0.07);
+}
+
+
+/* ── Limpiar historial ─────────────────────────────────────────── */
+.btn-clear-hist {
+    background: #ee1d06bf;;
+    border: 1px solid #ee1d06bf;
+    color:  #ffffff;
+    font-family: var(--font-sans-bold);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+.btn-clear-hist:hover {
+    border-color: rgba(58, 1, 1, 0.895);
+    color: var(--text-op);
+}
+
+/* ── Columna derecha: botones de operación ─────────────────────── */
+.ops-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 2px;
+}
+
+/* ── Botón base circular ───────────────────────────────────────── */
+.btn {
+    width:  var(--btn-size);
+    height: var(--btn-size);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease;
+    box-shadow: var(--shadow-btn);
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.btn:active {
+    transform: scale(0.91);
+    filter: brightness(0.82);
+}
+
+/* Variantes */
+.btn-ac {
+    background: var(--btn-ac);
+    color: #0a1614;
+    font-weight: 500;
+    font-size: 26px;
+}
+.btn-ac:hover { background: var(--btn-ac-h); }
+
+.btn-op-green {
+    background: var(--btn-op-green);
+    color: var(--text-op);
+    font-size: 28px;
+}
+.btn-op-green:hover { background: var(--btn-op-h); }
+
+.btn-op-light {
+    background: var(--btn-op-light);
+    color: var(--text-op);
+    font-size: 18px;
+}
+.btn-op-light:hover { background: var(--btn-op-lh); }
+
+.btn-equals {
+    background: var(--btn-equals);
+    color: #0d2e38;
+    font-size: 26px;
+}
+.btn-equals:hover { background: var(--btn-eq-h); }
+
+/* ── Animaciones ───────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 460px) {
+    :root { --btn-size: 54px; }
+    .app  { width: calc(100vw - 32px); padding: 20px 16px 26px; }
+    .display-result { font-size: 32px; }
+    .num-input      { font-size: 18px; padding: 10px 13px; }
+    .btn            { font-size: 20px; }
+}
